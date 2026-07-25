@@ -1,0 +1,74 @@
+/* over all page styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #eef2f5;
+    display: flex; /* centering k liya flexbox */
+    justify-content: center; /* horizontally center */
+    align-items: center; /* vertically center */
+    min-height: 100vh;  /* full screen height */
+    margin: 0;
+}
+/* card container styling*/
+.container {
+    background: #ffffff;
+    padding: 30px; /* spacing */
+    border-radius: 12px; /* for making border round */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* card k nechay shadow */
+    width: 380px; /* width of card */
+}
+/* Heading styling */
+h2 {
+    text-align: center;
+    color: #333333;
+    margin-bottom: 20px; 
+}
+/* form layout ( Input Box + Button ek hi line mein) */
+.input-form{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+/* text input box styling*/
+input[type = "text"] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    outline: none; /* when we click black outline will be removed */
+}
+/* Add button styling */
+button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer; /* hand icon on hover */
+    font-weight: bold;
+}
+button.hover{
+     background-color: #0056b3;
+}
+.task-list{
+    list-style: none; /* for removing bullet points */
+    padding: 0;
+}
+.task-list li {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    border-left: 4px solid #007bff;
+}
+.delete-btn :hover {
+    text-decoration: underline;
+}
+.empty-msg {
+    text-align: center;
+    color: #777777;
+    font-size: 14px;
+}
+

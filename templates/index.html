@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Daily-Routine-Tracker app</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!--Main Contanier Box-->
+    <div class = "container">
+     <!--Web page heading-->
+     <h2> My Task Manager</h2>
+     <!--
+     form :- naya task add krny k liya
+     action = "/add" :- Data python k /add waly route par bhejega
+     method = "POST" :- Data ko secury submit krny k liya
+     -->
+     <form action = "/add" method = "POST" class = "input-form">
+        <!--
+        input box ka name = "task" rakha hai 
+        taky python mein 'request.form.get("task") sy iska text ly skyn'
+        -->
+        <input type ="text" name = "task" placeholder = "Enter new task here" required>
+        <button type = "submit"> Add Task</button>
+    </form>
+    <!-- Display List of Tasks-->
+     <ul class ="task-list">
+        <!-- jinja2 loop : Data base sy ayy huya task ko render kr rhy hein-->
+        {% for task in tasks %}
+              <li>
+                <span>{{ task.title }}</span> <!-- task title db column sy arha hai-->
+                <a href = "/delete/{{ task.id }}" class = "delete-btn">Delete</a>
+             </li>
+        {% else %}
+             <!-- if no task in data base-->
+              <p class = "empty-msg">No new task ! Please add a new task.</p>
+        {% endfor %}
+     </ul>
+    </div>
+</body>
+</html> 
